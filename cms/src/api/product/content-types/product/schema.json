@@ -1,0 +1,83 @@
+{
+  "kind": "collectionType",
+  "collectionName": "products",
+  "info": {
+    "singularName": "product",
+    "pluralName": "products",
+    "displayName": "Product"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Product_Name": {
+      "type": "string"
+    },
+    "Product_Code": {
+      "type": "string"
+    },
+    "Slug": {
+      "type": "uid"
+    },
+    "Short_Description": {
+      "type": "text"
+    },
+    "Description": {
+      "type": "blocks"
+    },
+    "Main_Image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "Product_Gallery": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "Material": {
+      "type": "string"
+    },
+    "Material_Thickness": {
+      "type": "string"
+    },
+    "Dimensions": {
+      "type": "string"
+    },
+    "Manufacturing_Process": {
+      "type": "string"
+    },
+    "Price": {
+      "type": "decimal"
+    },
+    "Availability": {
+      "type": "enumeration",
+      "enum": [
+        "Yes",
+        "No"
+      ]
+    },
+    "Currency": {
+      "type": "enumeration",
+      "enum": [
+        "USD",
+        "EUR",
+        "KSH"
+      ]
+    },
+    "Rack_Units": {
+      "type": "string"
+    }
+  }
+}
