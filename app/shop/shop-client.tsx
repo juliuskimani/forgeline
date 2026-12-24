@@ -4,17 +4,13 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Search, ArrowUpDown } from "lucide-react";
 import {
-  categories,
   formatDescription,
-  products,
+  type Category,
 } from "@/lib/demo-data";
+import type { CatalogProduct } from "@/lib/strapi";
 import { ProductCard } from "@/components/cart/product-card";
 
 type SortKey = "featured" | "price-low" | "price-high" | "name";
-
-const allFormats = Array.from(
-  new Set(products.flatMap((p) => p.formats))
-).sort();
 
 const sortLabels: Record<SortKey, string> = {
   featured: "Featured first",
@@ -23,24 +19,41 @@ const sortLabels: Record<SortKey, string> = {
   name: "Name: A to Z",
 };
 
-export function ShopClient() {
+export function ShopClient({
+  products,
+  categories,
+}: {
+  products: CatalogProduct[];
+  categories: Category[];
+}) {
   const params = useSearchParams();
   const initialCategory = params.get("category") ?? "all";
+
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState(initialCategory);
   const [formatFilter, setFormatFilter] = useState<string | "all">("all");
   const [sort, setSort] = useState<SortKey>("featured");
 
+  const allFormats = useMemo(
+    () => Array.from(new Set(products.flatMap((p) => p.formats))).sort(),
+    [products]
+  );
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
+
     const result = products.filter((p) => {
-      const matchesCategory = category === "all" || p.categoryId === category;
+      const matchesCategory =
+        category === "all" || p.categoryId === category;
+
       const matchesFormat =
         formatFilter === "all" || p.formats.includes(formatFilter);
+
       const matchesQuery =
         !q ||
         p.name.toLowerCase().includes(q) ||
         p.shortDescription.toLowerCase().includes(q);
+
       return matchesCategory && matchesFormat && matchesQuery;
     });
 
@@ -56,7 +69,7 @@ export function ShopClient() {
           (a, b) => Number(b.featured) - Number(a.featured)
         );
     }
-  }, [query, category, formatFilter, sort]);
+  }, [products, query, category, formatFilter, sort]);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
@@ -65,8 +78,7 @@ export function ShopClient() {
           Shop All Designs
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-neutral-400 sm:text-base">
-          Downloadable sheet-metal engineering packages. Demo catalogue — sample
-          entries until real products are published.
+          Downloadable sheet-metal engineering packages.
         </p>
       </header>
 
@@ -82,6 +94,7 @@ export function ShopClient() {
             className="h-11 w-full rounded-xl border border-white/10 bg-white/[0.04] pl-10 pr-4 text-sm text-white placeholder:text-neutral-500 focus:border-orange-500/60 focus:outline-none"
           />
         </div>
+
         <div className="flex items-center gap-2">
           <ArrowUpDown className="h-4 w-4 text-neutral-500" />
           <select
@@ -105,6 +118,7 @@ export function ShopClient() {
           onClick={() => setCategory("all")}
           label="All Categories"
         />
+
         {categories.map((c) => (
           <FilterChip
             key={c.id}
@@ -120,12 +134,14 @@ export function ShopClient() {
         <span className="text-xs font-bold uppercase tracking-wider text-neutral-500">
           Format:
         </span>
+
         <FilterChip
           active={formatFilter === "all"}
           onClick={() => setFormatFilter("all")}
           label="All"
           compact
         />
+
         {allFormats.map((f) => (
           <FilterChip
             key={f}
@@ -154,8 +170,12 @@ export function ShopClient() {
       ) : (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((p) => (
-            <ProductCard key={p.slug} product={p} />
-          ))}
+  <ProductCard
+    key={p.slug}
+    product={p}
+    category={categories.find((c) => c.id === p.categoryId)}
+  />
+))}
         </div>
       )}
     </div>

@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_repeatable_component_showcases",
+  "info": {
+    "displayName": "showcase"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    }
+  },
+  "config": {}
+}

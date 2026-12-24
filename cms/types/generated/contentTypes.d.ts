@@ -492,16 +492,26 @@ export interface ApiAboutAbout extends Struct.SingleTypeSchema {
     draftAndPublish: false;
   };
   attributes: {
+    aboutImage: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
     blocks: Schema.Attribute.DynamicZone<
       ['shared.media', 'shared.quote', 'shared.rich-text', 'shared.slider']
     >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    heading: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::about.about'> &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
+    sellingPoints: Schema.Attribute.Component<
+      'repeatable-component.selling-points',
+      true
+    >;
+    showcase: Schema.Attribute.Component<'repeatable-component.showcase', true>;
     title: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -625,20 +635,36 @@ export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
     draftAndPublish: false;
   };
   attributes: {
+    contactEmail: Schema.Attribute.Email;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    ctaHeading: Schema.Attribute.String;
+    ctaText: Schema.Attribute.Text;
     defaultSeo: Schema.Attribute.Component<'shared.seo', false>;
     favicon: Schema.Attribute.Media<'images' | 'files' | 'videos'>;
+    footerBlurb: Schema.Attribute.Text;
+    heroHeadline: Schema.Attribute.String;
+    heroImage: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    heroSupporting: Schema.Attribute.Text;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::global.global'
     > &
       Schema.Attribute.Private;
+    packageFeatures: Schema.Attribute.Component<
+      'repeatable-component.packagefeature',
+      true
+    >;
+    processSteps: Schema.Attribute.Component<
+      'repeatable-component.package-feature',
+      true
+    >;
     publishedAt: Schema.Attribute.DateTime;
     siteDescription: Schema.Attribute.Text & Schema.Attribute.Required;
     siteName: Schema.Attribute.String & Schema.Attribute.Required;
+    tagline: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -692,12 +718,21 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
   };
   attributes: {
     Availability: Schema.Attribute.Enumeration<['Yes', 'No']>;
+    Bill_Of_Materials: Schema.Attribute.Component<'product.bom-item', true>;
+    Complexity: Schema.Attribute.String;
+    Component_Count: Schema.Attribute.Integer;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     Currency: Schema.Attribute.Enumeration<['USD', 'EUR', 'KSH']>;
     Description: Schema.Attribute.Blocks;
     Dimensions: Schema.Attribute.String;
+    Download_Package: Schema.Attribute.Media<'files'>;
+    Featured: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    Files_Included: Schema.Attribute.Component<
+      'product.included-document',
+      true
+    >;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -708,19 +743,31 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
       'images' | 'files' | 'videos' | 'audios'
     >;
     Manufacturing_Process: Schema.Attribute.String;
+    Manufacturing_Processes: Schema.Attribute.Component<
+      'product.manufacturing-process',
+      true
+    >;
     Material: Schema.Attribute.String;
     Material_Thickness: Schema.Attribute.String;
     Price: Schema.Attribute.Decimal;
     Product_Code: Schema.Attribute.String;
+    Product_Files: Schema.Attribute.Component<'product.file', true>;
     Product_Gallery: Schema.Attribute.Media<
       'images' | 'files' | 'videos' | 'audios',
       true
     >;
     Product_Name: Schema.Attribute.String;
+    Product_Views: Schema.Attribute.Component<'product.view', true>;
     publishedAt: Schema.Attribute.DateTime;
     Rack_Units: Schema.Attribute.String;
+    Revision: Schema.Attribute.String;
     Short_Description: Schema.Attribute.Text;
     Slug: Schema.Attribute.UID;
+    Surface_Finish: Schema.Attribute.String;
+    Technical_Specifications: Schema.Attribute.Component<
+      'product.technical-specification',
+      true
+    >;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;

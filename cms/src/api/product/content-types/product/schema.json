@@ -29,22 +29,12 @@
     "Main_Image": {
       "type": "media",
       "multiple": false,
-      "allowedTypes": [
-        "images",
-        "files",
-        "videos",
-        "audios"
-      ]
+      "allowedTypes": ["images", "files", "videos", "audios"]
     },
     "Product_Gallery": {
       "type": "media",
       "multiple": true,
-      "allowedTypes": [
-        "images",
-        "files",
-        "videos",
-        "audios"
-      ]
+      "allowedTypes": ["images", "files", "videos", "audios"]
     },
     "Material": {
       "type": "string"
@@ -55,29 +45,73 @@
     "Dimensions": {
       "type": "string"
     },
+    "Surface_Finish": {
+      "type": "string"
+    },
     "Manufacturing_Process": {
       "type": "string"
+    },
+    "Manufacturing_Processes": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.manufacturing-process"
     },
     "Price": {
       "type": "decimal"
     },
     "Availability": {
       "type": "enumeration",
-      "enum": [
-        "Yes",
-        "No"
-      ]
+      "enum": ["Yes", "No"]
     },
     "Currency": {
       "type": "enumeration",
-      "enum": [
-        "USD",
-        "EUR",
-        "KSH"
-      ]
+      "enum": ["USD", "EUR", "KSH"]
     },
     "Rack_Units": {
       "type": "string"
+    },
+    "Complexity": {
+      "type": "string"
+    },
+    "Revision": {
+      "type": "string"
+    },
+    "Component_Count": {
+      "type": "integer"
+    },
+    "Featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "Product_Views": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.view"
+    },
+    "Product_Files": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.file"
+    },
+    "Download_Package": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["files"]
+    },
+    "Bill_Of_Materials": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.bom-item"
+    },
+    "Technical_Specifications": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.technical-specification"
+    },
+    "Files_Included": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.included-document"
     }
   }
 }

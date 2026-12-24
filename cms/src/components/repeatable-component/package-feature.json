@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_repeatable_component_package_features",
+  "info": {
+    "displayName": "Process_Step"
+  },
+  "options": {},
+  "attributes": {
+    "stepNumber": {
+      "type": "integer"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    }
+  },
+  "config": {}
+}

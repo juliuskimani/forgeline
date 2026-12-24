@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_repeatable_component_packagefeatures",
+  "info": {
+    "displayName": "packagefeature"
+  },
+  "options": {},
+  "attributes": {
+    "stepNumber": {
+      "type": "integer"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

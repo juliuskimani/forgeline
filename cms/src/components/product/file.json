@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_product_files",
+  "info": {
+    "displayName": "Product File",
+    "icon": "file"
+  },
+  "options": {},
+  "attributes": {
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["files"],
+      "required": true
+    },
+    "fileName": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_product_manufacturing_processes",
+  "info": {
+    "displayName": "Manufacturing Process",
+    "icon": "cog"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    }
+  }
+}

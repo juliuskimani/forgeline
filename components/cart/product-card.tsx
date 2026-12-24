@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -5,16 +6,31 @@ import Link from "next/link";
 import { ShoppingCart, Eye, Lock } from "lucide-react";
 import {
   formatDescription,
-  getCategory,
   isPurchasable,
-  type Product,
+  type Category,
 } from "@/lib/demo-data";
+import type { Product } from "@/lib/demo-data";
 import { useCart } from "./cart-context";
 
-export function ProductCard({ product }: { product: Product }) {
+type ProductCardProps = {
+  product: Product & {
+    currency?: "USD" | "EUR" | "KSH";
+  };
+  category?: Category;
+};
+
+export function ProductCard({ product, category }: ProductCardProps) {
   const { addItem } = useCart();
-  const category = getCategory(product.categoryId);
   const purchasable = isPurchasable(product);
+
+  const currency = product.currency ?? "USD";
+const currencyCode = currency === "KSH" ? "KES" : currency;
+
+  const priceLabel = new Intl.NumberFormat("en", {
+    style: "currency",
+    currency: currencyCode,
+    maximumFractionDigits: currency === "KSH" ? 0 : 2,
+  }).format(product.price);
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition-all duration-300 hover:-translate-y-1 hover:border-orange-500/40 hover:shadow-[0_16px_40px_-12px_rgba(249,115,22,0.25)]">
@@ -30,9 +46,6 @@ export function ProductCard({ product }: { product: Product }) {
           className="object-cover saturate-[0.6] transition-transform duration-500 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a1120]/60 to-transparent" />
-        <span className="absolute left-3 top-3 rounded-md bg-black/70 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-orange-300 backdrop-blur">
-          Demo design
-        </span>
       </Link>
 
       <div className="flex flex-1 flex-col p-4 sm:p-5">
@@ -41,17 +54,19 @@ export function ProductCard({ product }: { product: Product }) {
             {category.name}
           </p>
         )}
+
         <div className="mb-2 flex flex-wrap gap-1.5">
-          {product.formats.slice(0, 5).map((f) => (
+          {product.formats.slice(0, 5).map((format) => (
             <span
-              key={f}
-              title={formatDescription[f] ?? f}
+              key={format}
+              title={formatDescription[format] ?? format}
               className="rounded border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px] font-semibold text-neutral-300"
             >
-              {f}
+              {format}
             </span>
           ))}
         </div>
+
         <h3 className="text-base font-semibold leading-snug text-white">
           <Link
             href={`/product/${product.slug}`}
@@ -60,25 +75,29 @@ export function ProductCard({ product }: { product: Product }) {
             {product.name}
           </Link>
         </h3>
+
         <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-neutral-400">
           {product.shortDescription}
         </p>
 
         {product.material && (
           <p className="mt-2 text-xs text-neutral-500">
-            Material: <span className="text-neutral-400">{product.material}</span>
+            Material:{" "}
+            <span className="text-neutral-400">{product.material}</span>
           </p>
         )}
 
         <div className="mt-auto pt-4">
           <div className="mb-3 flex items-center justify-between">
             <span className="text-lg font-bold text-white">
-              ${product.price.toFixed(2)}
+              {priceLabel}
             </span>
+
             <span className="text-[11px] uppercase tracking-wider text-neutral-500">
               {product.reference}
             </span>
           </div>
+
           <div className="flex gap-2">
             <Link
               href={`/product/${product.slug}`}
@@ -87,6 +106,7 @@ export function ProductCard({ product }: { product: Product }) {
               <Eye className="h-4 w-4" />
               View Product
             </Link>
+
             {purchasable ? (
               <button
                 onClick={() =>
@@ -104,11 +124,11 @@ export function ProductCard({ product }: { product: Product }) {
               </button>
             ) : (
               <span
-                title="Demo product — purchasing enabled once a production package is uploaded"
+                title="Purchasing becomes available once a downloadable production package is attached."
                 className="flex h-10 flex-1 cursor-not-allowed items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.02] text-sm font-semibold text-neutral-600"
               >
                 <Lock className="h-3.5 w-3.5" />
-                Demo
+                Unavailable
               </span>
             )}
           </div>

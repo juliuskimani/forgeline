@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_product_included_documents",
+  "info": {
+    "displayName": "Included Document",
+    "icon": "file-text"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    }
+  }
+}

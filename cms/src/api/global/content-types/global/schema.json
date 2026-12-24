@@ -20,7 +20,11 @@
       "type": "media",
       "multiple": false,
       "required": false,
-      "allowedTypes": ["images", "files", "videos"]
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
     },
     "siteDescription": {
       "type": "text",
@@ -28,8 +32,49 @@
     },
     "defaultSeo": {
       "type": "component",
-      "repeatable": false,
-      "component": "shared.seo"
+      "component": "shared.seo",
+      "repeatable": false
+    },
+    "tagline": {
+      "type": "string"
+    },
+    "heroHeadline": {
+      "type": "string"
+    },
+    "heroSupporting": {
+      "type": "text"
+    },
+    "heroImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "ctaHeading": {
+      "type": "string"
+    },
+    "ctaText": {
+      "type": "text"
+    },
+    "contactEmail": {
+      "type": "email"
+    },
+    "footerBlurb": {
+      "type": "text"
+    },
+    "packageFeatures": {
+      "type": "component",
+      "component": "repeatable-component.packagefeature",
+      "repeatable": true
+    },
+    "processSteps": {
+      "type": "component",
+      "component": "repeatable-component.package-feature",
+      "repeatable": true
     }
   }
 }

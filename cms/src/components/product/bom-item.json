@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_product_bom_items",
+  "info": {
+    "displayName": "BOM Item",
+    "icon": "list"
+  },
+  "options": {},
+  "attributes": {
+    "part": {
+      "type": "string",
+      "required": true
+    },
+    "partNumber": {
+      "type": "string"
+    },
+    "material": {
+      "type": "string"
+    },
+    "quantity": {
+      "type": "integer",
+      "required": true,
+      "min": 1
+    }
+  }
+}

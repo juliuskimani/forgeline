@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_repeatable_component_selling_points",
+  "info": {
+    "displayName": "sellingPoints"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    }
+  },
+  "config": {}
+}
